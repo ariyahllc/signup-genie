@@ -6,6 +6,7 @@ import Pricing from './pages/Pricing'
 import EventDetail from './pages/EventDetail'
 import PickShift from './pages/PickShift'
 import Share from './pages/Share'
+import AICreate from './pages/AICreate'
 
 // Stub pages — real screens come from the design handoff in later tasks.
 function Stub({ title }: { title: string }) {
@@ -33,8 +34,8 @@ export default function App() {
         <Route path="/share" element={<Share />} />
         <Route path="*" element={<Stub title="Not found" />} />
       </Route>
-      {/* AI Create is a fullscreen takeover (no shell) — built in a later task. */}
-      <Route path="/ai" element={<Stub title="AI Create" />} />
+      {/* AI Create is a fullscreen takeover — replaces the shell entirely. */}
+      <Route path="/ai" element={<AICreate />} />
     </Routes>
   )
 }

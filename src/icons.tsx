@@ -141,3 +141,23 @@ export const ChevronLeftIcon = (p: IconProps) => (
     <path d="m15 6-6 6 6 6" />
   </Svg>
 )
+
+export const XIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Svg>
+)
+
+export const PaperPlaneIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z" />
+    <path d="m10 13 4.5-4.5" />
+  </Svg>
+)
+
+export const LockIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+    <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+  </Svg>
+)
