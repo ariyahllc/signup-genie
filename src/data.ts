@@ -70,6 +70,73 @@ export const SAMPLE_EVENTS: SampleEvent[] = [
   },
 ]
 
+// ---- Event detail / shift / share mock data (README Views 3, 5, 10) ----
+// Keyed by slug; the prototype only fleshes out Sonshine Cove VBS, so other
+// slugs fall back to it via getEventDetail().
+
+export type WayToHelp = { label: string; dot: string }
+
+export type EventDetail = {
+  slug: string
+  category: Category
+  title: string // full Newsreader 38 hero title
+  description: string
+  tags: string[] // tag pills e.g. FUNDRAISER, VOLUNTEERS NEEDED
+  when: string // calendar row "July 22–26 · 9:00 AM–12:00 PM"
+  location: string // map-pin row
+  raisedLabel: string // "$5,240"
+  goalLabel: string // "of $8,000"
+  progress: number // 0–100
+  waysToHelp: WayToHelp[]
+}
+
+const SONSHINE_DETAIL: EventDetail = {
+  slug: 'sonshine-cove-vbs',
+  category: 'FUNDRAISER',
+  title: 'Sonshine Cove Vacation Bible School',
+  description:
+    "A joyful week of crafts, songs and games for 120 kids. Sponsor a child's spot or lend a hand — every bit keeps the week free for families in Bayshore.",
+  tags: ['FUNDRAISER', 'VOLUNTEERS NEEDED'],
+  when: 'July 22–26 · 9:00 AM–12:00 PM',
+  location: 'Cove Community Church, Bayshore',
+  raisedLabel: '$5,240',
+  goalLabel: 'of $8,000',
+  progress: 66,
+  waysToHelp: [
+    { label: 'Craft station helper', dot: '#7BA68A' },
+    { label: 'Snack & hospitality', dot: '#F5D58F' },
+  ],
+}
+
+const EVENT_DETAILS: Record<string, EventDetail> = {
+  'sonshine-cove-vbs': SONSHINE_DETAIL,
+}
+
+export function getEventDetail(slug?: string): EventDetail {
+  return (slug && EVENT_DETAILS[slug]) || SONSHINE_DETAIL
+}
+
+// ---- Share screen: the just-published event record (README View 10) ----
+export type ShareEvent = {
+  slug: string
+  title: string
+  meta: string // date · time · location
+  roles: string
+  count: string
+  donations: string
+  reminders: string
+}
+
+export const SHARE_EVENT: ShareEvent = {
+  slug: 'sonshine-cove-vbs',
+  title: 'Sonshine Cove VBS',
+  meta: 'Jul 22–26  ·  9:00 AM–12:00 PM  ·  Cove Community Church, Bayshore',
+  roles: 'Craft, Snack, Cleanup',
+  count: '11–20',
+  donations: 'Pick-your-own',
+  reminders: 'Email',
+}
+
 export type Tier = {
   name: string
   tagline: string
