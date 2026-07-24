@@ -1,0 +1,55 @@
+/* Signup Genie theme tokens — from .design_handoff/design_handoff_signup_genie_web/README.md ("Theming").
+   Two themes on <html data-theme="...">: Twilight (dark, DEFAULT) and Dawn (light). */
+
+:root,
+:root[data-theme='twilight'] {
+  --bg: radial-gradient(130% 90% at 18% 0%, #1c2622, #141c18 55%, #0f1512);
+  --panel: #17211c;
+  --text: #edebe3;
+  --muted: rgba(237, 235, 227, 0.62);
+  --faint: rgba(237, 235, 227, 0.42);
+  --glass: rgba(255, 255, 255, 0.05);
+  --glassbd: rgba(255, 255, 255, 0.12);
+  --accent: #3c7a5e;
+  --accentText: #0f1512;
+  --active: #8fc3aa;
+  --deep: #9db6a8;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 44px -20px rgba(0, 0, 0, 0.6);
+  --sidebar: rgba(15, 21, 18, 0.78);
+  color-scheme: dark;
+}
+
+:root[data-theme='dawn'] {
+  --bg: radial-gradient(130% 90% at 18% 0%, #fbfaf7, #f3f0e8);
+  --panel: #ffffff;
+  --text: #17211c;
+  --muted: rgba(23, 33, 28, 0.6);
+  --faint: rgba(23, 33, 28, 0.42);
+  --glass: #ffffff;
+  --glassbd: #e4e0d6;
+  --accent: #1e4d3a;
+  --accentText: #fbfaf7;
+  --active: #1e4d3a;
+  --deep: #1e4d3a;
+  --shadow: 0 1px 2px rgba(20, 25, 20, 0.05), 0 18px 42px -24px rgba(20, 25, 20, 0.3);
+  --sidebar: rgba(251, 250, 247, 0.82);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+}
